@@ -40,38 +40,30 @@ class CountingSemaphore:
 # Global semaphore with value = 3
 semaphore = CountingSemaphore(3)
 
-# Lock for thread-safe printing
-print_lock = threading.Lock()
-
-#   Thread-safe print function to prevent interleaved output
-def thread_safe_print(message):
-    with print_lock:
-        print(message)
-
 #   Thread function that enters critical section, prints thread ID,
 #   sleeps for a short time, then exits critical section.
 def thread_function(thread_id):
-    thread_safe_print(f"Thread {thread_id} trying to enter critical section...")
-    
+    print(f"Thread {thread_id} trying to enter critical section...")
+
     semaphore.wait()  # P operation - acquire semaphore
-    
-    thread_safe_print(f"Thread {thread_id} ENTERED critical section (slots used: {3 - semaphore.value}/3)")
-    
+
+    print(f"Thread {thread_id} ENTERED critical section (slots used: {3 - semaphore.value}/3)")
+
     sleep_time = random.uniform(0.1, 0.3)
     time.sleep(sleep_time)  # Simulate work
-    
-    thread_safe_print(f"Thread {thread_id} EXITING critical section (slept {sleep_time:.2f}s)")
-    
+
+    print(f"Thread {thread_id} EXITING critical section (slept {sleep_time:.2f}s)")
+
     semaphore.signal()  # V operation - release semaphore
-    
-    thread_safe_print(f"Thread {thread_id} released semaphore")
+
+    print(f"Thread {thread_id} released semaphore")
 
 #   Creates 5 threads that compete for 3 semaphore slots
 def main():
     threads = []
     num_threads = 5
     
-    print("=== Counting Semaphore with FIFO Fairness Demonstration (Python) ===")
+    print("=== Counting Semaphore with FIFO Fairness Demonstration ===")
     print(f"Number of threads: {num_threads}")
     print(f"Semaphore value: 3 (max 3 threads in critical section)\n")
     
